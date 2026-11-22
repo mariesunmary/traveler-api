@@ -1,3 +1,44 @@
+# TravelerAPI - реалізація (Python / FastAPI / PostgreSQL)
+
+## Швидкий старт
+
+```bash
+# варіант 1: Docker
+docker compose up --build
+
+# варіант 2: локально (PostgreSQL вже запущено, база traveler створена)
+pip install -r requirements.txt
+export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/traveler
+uvicorn app.main:app --host 127.0.0.1 --port 4567 --workers 4
+```
+
+Схема БД створюється автоматично під час першого запуску (`db/schema.sql`).
+
+## Тести
+
+```bash
+hurl --test tests/ --variables-file tests/variables.properties   # функціональні (hurl)
+python tests/concurrency/concurrency_test.py                     # паралельні (race conditions)
+```
+
+## Структура
+
+| Шлях | Що там |
+|---|---|
+| `app/main.py` | FastAPI-застосунок: маршрути, обробка помилок -> HTTP-коди |
+| `app/schemas.py` | Pydantic-моделі запитів (валідація) |
+| `app/repository.py` | SQL-запити, optimistic/pessimistic locking |
+| `app/db.py` | пул з'єднань psycopg, ініціалізація схеми |
+| `db/schema.sql` | робоча схема БД |
+| `db/migrations/` | міграції поверх початкової схеми |
+| `docs/` | OpenAPI (Swagger) документація та вихідна схема БД |
+| `tests/*.hurl` | hurl-тести |
+| `tests/concurrency/` | паралельні тести проблем 1-3 |
+
+---
+
+# Завдання (оригінальний опис)
+
 # System Overview
 
 
