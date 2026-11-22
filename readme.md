@@ -35,6 +35,12 @@ python tests/concurrency/concurrency_test.py                     # парале�
 | `tests/*.hurl` | hurl-тести |
 | `tests/concurrency/` | паралельні тести проблем 1-3 |
 
+## Optimistic locking локацій
+
+Після базової реалізації локації також отримали колонку `version`
+(міграція `db/migrations/002_location_version.sql`). `PUT /api/locations/{id}` тепер
+вимагає поле `version`; застаріла версія повертає `409 Conflict` з `current_version`.
+
 ---
 
 # Завдання (оригінальний опис)

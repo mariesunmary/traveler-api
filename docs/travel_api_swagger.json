@@ -215,7 +215,7 @@
     "/api/locations/{id}": {
       "put": {
         "summary": "Update location",
-        "description": "Update location details",
+        "description": "Update location details. Uses optimistic locking: the request must contain the current location version; a stale version returns 409.",
         "tags": ["Locations"],
         "parameters": [
           {
@@ -251,6 +251,9 @@
           },
           "500": {
             "$ref": "#/components/responses/InternalError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictError"
           }
         }
       },
@@ -479,7 +482,7 @@
       },
       "Location": {
         "type": "object",
-        "required": ["id", "travel_plan_id", "name", "visit_order", "created_at"],
+        "required": ["id", "travel_plan_id", "name", "visit_order", "created_at", "version"],
         "properties": {
           "id": {
             "type": "string",
@@ -502,8 +505,8 @@
             "nullable": true,
             "description": "Address or description of the location"
           },
-	  "latitude": {
-	    "type": "number",
+          "latitude": {
+            "type": "number",
             "format": "decimal",
             "minimum": -90,
             "maximum": 90,
@@ -513,14 +516,14 @@
             "description": "Latitude coordinate with 6 decimal precision (~11cm accuracy)"
           },
           "longitude": {
-             "type": "number", 
-             "format": "decimal",
-             "minimum": -180,
-             "maximum": 180,
-             "multipleOf": 0.000001,
-             "example": 2.294351,
-             "nullable": true,
-             "description": "Longitude coordinate with 6 decimal precision (~11cm accuracy)"
+            "type": "number",
+            "format": "decimal",
+            "minimum": -180,
+            "maximum": 180,
+            "multipleOf": 0.000001,
+            "example": 2.294351,
+            "nullable": true,
+            "description": "Longitude coordinate with 6 decimal precision (~11cm accuracy)"
           },
           "visit_order": {
             "type": "integer",
@@ -554,6 +557,11 @@
             "type": "string",
             "format": "date-time",
             "description": "Creation timestamp"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Version number for optimistic locking of the location"
           }
         }
       },
@@ -661,8 +669,19 @@
             "type": "string",
             "nullable": true,
             "description": "Additional notes"
+          },
+          "visit_order": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "New position in the plan; if taken, locations swap places"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Current location version for optimistic locking"
           }
-        }
+        },
+        "required": ["version"]
       },
       "HealthCheck": {
         "type": "object",

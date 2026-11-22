@@ -87,6 +87,7 @@ class LocationUpdate(_Base):
     budget: Optional[Money] = None
     notes: Optional[str] = None
     visit_order: Optional[Annotated[int, Field(ge=1)]] = None
+    version: Version  # optimistic locking для локацій
 
     @model_validator(mode="after")
     def _dates(self):

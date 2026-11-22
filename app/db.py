@@ -8,7 +8,9 @@ from psycopg_pool import ConnectionPool
 DATABASE_URL = os.getenv(
     "DATABASE_URL", "postgresql://postgres:postgres@127.0.0.1:5432/traveler"
 )
-SCHEMA_FILE = Path(__file__).resolve().parent.parent / "db" / "schema.sql"
+DB_DIR = Path(__file__).resolve().parent.parent / "db"
+SCHEMA_FILE = DB_DIR / "schema.sql"
+MIGRATIONS_DIR = DB_DIR / "migrations"
 
 pool = ConnectionPool(
     DATABASE_URL,
@@ -20,8 +22,12 @@ pool = ConnectionPool(
 
 
 def init_schema() -> None:
-    """Створює таблиці, якщо база ще порожня."""
-    with pool.connection() as conn:
+    """Створює таблиці, якщо база ще порожня, і застосовує ідемпотентні міграції."""
+    with pool.connection() as conn, conn.transaction():
+        # кілька воркерів uvicorn стартують одночасно - серіалізуємо ініціалізацію
+        conn.execute("SELECT pg_advisory_xact_lock(4567)")
         exists = conn.execute("SELECT to_regclass('public.travel_plans') AS t").fetchone()
         if exists["t"] is None:
             conn.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
+        for migration in sorted(MIGRATIONS_DIR.glob("*.sql")):
+            conn.execute(migration.read_text(encoding="utf-8"))

@@ -60,6 +60,8 @@ Content-Type: application/json
 
 HTTP 201
 [Captures]
+location_a_id: jsonpath "$.id"
+location_a_version: jsonpath "$.version"
 location_a_order: jsonpath "$.visit_order"
 
 POST {{host}}/api/travel-plans/{{race_plan_id}}/locations
@@ -93,6 +95,50 @@ jsonpath "$.locations" count == 3
 jsonpath "$.locations[0].visit_order" == 1
 jsonpath "$.locations[1].visit_order" == 2
 jsonpath "$.locations[2].visit_order" == 3
+
+# Strategy 2a: Concurrent location updates (Problem 3)
+# User A and User B both read Location A with the same version
+# User A changes budget - succeeds
+PUT {{host}}/api/locations/{{location_a_id}}
+Content-Type: application/json
+{
+  "budget": 175.00,
+  "version": {{location_a_version}}
+}
+
+HTTP 200
+[Captures]
+location_a_version_2: jsonpath "$.version"
+[Asserts]
+jsonpath "$.version" == 2
+jsonpath "$.budget" == 175.00
+
+# User B changes notes with the old version - rejected, nothing is overwritten
+PUT {{host}}/api/locations/{{location_a_id}}
+Content-Type: application/json
+{
+  "notes": "Tickets booked!",
+  "version": {{location_a_version}}
+}
+
+HTTP 409
+[Asserts]
+jsonpath "$.error" contains "Conflict"
+jsonpath "$.current_version" == 2
+
+# User B re-reads and retries with the current version - succeeds, A's budget kept
+PUT {{host}}/api/locations/{{location_a_id}}
+Content-Type: application/json
+{
+  "notes": "Tickets booked!",
+  "version": {{location_a_version_2}}
+}
+
+HTTP 200
+[Asserts]
+jsonpath "$.version" == 3
+jsonpath "$.budget" == 175.00
+jsonpath "$.notes" == "Tickets booked!"
 
 # Strategy 3: Cascade Delete Race Condition Test
 DELETE {{host}}/api/travel-plans/{{race_plan_id}}

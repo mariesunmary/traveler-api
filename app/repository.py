@@ -108,11 +108,12 @@ def add_location(plan_id, data: dict):
         return conn.execute(query, [plan_id] + [data[c] for c in cols]).fetchone()
 
 
-def update_location(location_id, data: dict):
-    """Проблема 3: атомарне часткове оновлення.
-    Оновлюємо ЛИШЕ ті колонки, які прийшли в запиті, одним UPDATE.
-    Postgres тримає row-level lock на час UPDATE, тож зміна budget від A і зміна notes
-    від B не перетирають одна одну (кожен пише тільки своє поле)."""
+def update_location(location_id, data: dict, expected_version: int):
+    """Проблема 3: атомарне часткове оновлення + optimistic locking локації.
+    1) Оновлюємо ЛИШЕ ті колонки, які прийшли в запиті, одним UPDATE,
+       тож зміна budget від A не перезаписує notes від B старим значенням.
+    2) Клієнт передає version, яку він прочитав. Якщо за цей час локацію
+       хтось змінив - отримує 409 і має перечитати дані (жодних «тихих» перезаписів)."""
     new_order = data.pop("visit_order", None)
     cols = [c for c in LOCATION_COLUMNS if c in data]
 
@@ -127,17 +128,20 @@ def update_location(location_id, data: dict):
         ).fetchone()
         if loc is None:
             raise NotFound("Location not found")
+        if loc["version"] != expected_version:
+            raise VersionConflict(loc["version"])
 
         if new_order is not None and new_order != loc["visit_order"]:
             _move_location(conn, loc, new_order)
 
-        if cols:
-            assignments = sql.SQL(", ").join(
-                sql.SQL("{} = {}").format(sql.Identifier(c), sql.Placeholder()) for c in cols
-            )
-            query = sql.SQL("UPDATE locations SET {} WHERE id = %s RETURNING *").format(assignments)
-            return conn.execute(query, [data[c] for c in cols] + [location_id]).fetchone()
-        return conn.execute("SELECT * FROM locations WHERE id = %s", (location_id,)).fetchone()
+        assignments = [sql.SQL("{} = {}").format(sql.Identifier(c), sql.Placeholder()) for c in cols]
+        assignments.append(sql.SQL("version = version + 1"))
+        query = sql.SQL(
+            "UPDATE locations SET {} WHERE id = %s AND version = %s RETURNING *"
+        ).format(sql.SQL(", ").join(assignments))
+        return conn.execute(
+            query, [data[c] for c in cols] + [location_id, expected_version]
+        ).fetchone()
 
 
 def _move_location(conn, loc, new_order):
@@ -149,8 +153,9 @@ def _move_location(conn, loc, new_order):
     ).fetchone()
     if other is not None:
         conn.execute("UPDATE locations SET visit_order = NULL WHERE id = %s", (loc["id"],))
-        conn.execute("UPDATE locations SET visit_order = %s WHERE id = %s",
-                     (loc["visit_order"], other["id"]))
+        conn.execute(
+            "UPDATE locations SET visit_order = %s, version = version + 1 WHERE id = %s",
+            (loc["visit_order"], other["id"]))
     conn.execute("UPDATE locations SET visit_order = %s WHERE id = %s", (new_order, loc["id"]))
 
 

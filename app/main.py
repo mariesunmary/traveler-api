@@ -171,7 +171,9 @@ def add_location(plan_id: str, body: LocationCreate):
 
 @app.put("/api/locations/{location_id}")
 def update_location(location_id: str, body: LocationUpdate):
-    return ok(repo.update_location(_uuid(location_id), body.model_dump(exclude_unset=True)))
+    data = body.model_dump(exclude_unset=True)
+    version = data.pop("version")
+    return ok(repo.update_location(_uuid(location_id), data, version))
 
 
 @app.delete("/api/locations/{location_id}")
