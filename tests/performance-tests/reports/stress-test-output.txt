@@ -8,336 +8,42 @@
      execution: local
         script: tests/stress-test.js
  web dashboard: http://127.0.0.1:5665
-        output: csv (/tmp/k6raw/stress-test.csv.gz)
+        output: csv (reports/raw/stress-test.csv.gz)
 
      scenarios: (100.00%) 1 scenario, 3000 max VUs, 19m0s max duration (incl. graceful stop):
               * default: Up to 3000 looping VUs for 18m30s over 17 stages (gracefulRampDown: 30s, gracefulStop: 30s)
 
-time="2026-12-16T16:43:16Z" level=warning msg="The test has generated metrics with 100114 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:44:18Z" level=warning msg="The test has generated metrics with 200095 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:45:58Z" level=warning msg="The test has generated metrics with 400093 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:49:35Z" level=warning msg="The test has generated metrics with 800035 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:55:06Z" level=error msg="❌ GET /api/travel-plans/b7cfe4e5-f5a8-41e9-92ec-1302fbe87736 failed with status 0" source=console
-time="2026-12-16T16:55:06Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:06Z" level=error msg="❌ GET /api/travel-plans/2fe6c3e5-1aa4-4749-b503-4915c7279c15 failed with status 0" source=console
-
-time="2026-12-16T16:55:09Z" level=error msg="❌ GET /api/travel-plans/aebe4ceb-d6bb-4e37-abdd-dfea5082ce4c failed with status 0" source=console
-time="2026-12-16T16:55:09Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:09Z" level=error msg="❌ GET /api/travel-plans/5a7cc8b8-6556-4219-81ac-865e9d97b1d7 failed with status 0" source=console
-time="2026-12-16T16:55:09Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:10Z" level=error msg="❌ GET /api/travel-plans/f8c1bdac-6bd0-476c-8f6e-cbe235a99e8c failed with status 0" source=console
-time="2026-12-16T16:55:10Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:10Z" level=error msg="❌ GET /api/travel-plans/8428b837-6670-413d-baf2-8794bab4d475 failed with status 0" source=console
-time="2026-12-16T16:55:10Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:14Z" level=error msg="❌ GET /api/travel-plans/04327f7a-f5f6-4766-8f70-f9b59764d0ae failed with status 0" source=console
-time="2026-12-16T16:55:14Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:17Z" level=error msg="❌ POST /api/travel-plans/bd72e142-0fdb-47c5-8873-14500bc8aeeb/locations failed with status 0" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Request data: {\"name\":\"Colosseum, Paris\",\"address\":\"541 Main Street, Paris\",\"latitude\":30.736505,\"longitude\":53.963606,\"budget\":493.89,\"notes\":\"Must-see attraction in Paris\"}" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:17Z" level=error msg="❌ POST /api/travel-plans/bd72e142-0fdb-47c5-8873-14500bc8aeeb/locations failed with status 0" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Request data: {\"name\":\"Anne Frank House, Berlin\",\"address\":\"933 Main Street, Berlin\",\"latitude\":58.593272,\"longitude\":-64.414672,\"budget\":223.83,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:17Z" level=error msg="❌ GET /api/travel-plans/bd72e142-0fdb-47c5-8873-14500bc8aeeb failed with status 0" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:17Z" level=error msg="❌ POST /api/travel-plans/fc312062-917a-4ef6-963e-ffcfc6b5a952/locations failed with status 0" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Prague\",\"address\":\"349 Main Street, Prague\",\"latitude\":83.359836,\"longitude\":151.924052,\"budget\":408.71,\"notes\":\"Must-see attraction in Prague\"}" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:17Z" level=error msg="❌ GET /api/travel-plans/fc312062-917a-4ef6-963e-ffcfc6b5a952 failed with status 0" source=console
-time="2026-12-16T16:55:17Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans/261f87cd-5a73-4b13-823d-8ad386b854b4/locations failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Request data: {\"name\":\"Colosseum, Vienna\",\"address\":\"687 Main Street, Vienna\",\"latitude\":-17.94344,\"longitude\":-140.881409,\"budget\":288.57,\"notes\":\"Must-see attraction in Vienna\"}" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans/261f87cd-5a73-4b13-823d-8ad386b854b4/locations failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Request data: {\"name\":\"Big Ben, Rome\",\"address\":\"831 Main Street, Rome\",\"latitude\":-54.884071,\"longitude\":-150.183039,\"budget\":295.74,\"notes\":\"Must-see attraction in Rome\"}" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ GET /api/travel-plans/261f87cd-5a73-4b13-823d-8ad386b854b4 failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans failed with status 0" source=console
-
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans/38db8082-20ba-4068-b292-8aa46e7c2f7b/locations failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Request data: {\"name\":\"Big Ben, Tokyo\",\"address\":\"968 Main Street, Tokyo\",\"latitude\":3.363956,\"longitude\":-67.619533,\"budget\":42.68,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans/38db8082-20ba-4068-b292-8aa46e7c2f7b/locations failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Paris\",\"address\":\"620 Main Street, Paris\",\"latitude\":84.997231,\"longitude\":-17.571094,\"budget\":493.26,\"notes\":\"Must-see attraction in Paris\"}" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ POST /api/travel-plans/38db8082-20ba-4068-b292-8aa46e7c2f7b/locations failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Prague\",\"address\":\"632 Main Street, Prague\",\"latitude\":83.216143,\"longitude\":38.89945,\"budget\":42.17,\"notes\":\"Must-see attraction in Prague\"}" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:18Z" level=error msg="❌ GET /api/travel-plans/38db8082-20ba-4068-b292-8aa46e7c2f7b failed with status 0" source=console
-time="2026-12-16T16:55:18Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ POST /api/travel-plans/661ad62d-cb38-4ade-809e-ec73f7e2d5e9/locations failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Tokyo\",\"address\":\"60 Main Street, Tokyo\",\"latitude\":73.550922,\"longitude\":-58.957716,\"budget\":229.54,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ GET /api/travel-plans/661ad62d-cb38-4ade-809e-ec73f7e2d5e9 failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ POST /api/travel-plans/b7368c41-dc23-4923-96fb-cd6410b953cb/locations failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Request data: {\"name\":\"Big Ben, London\",\"address\":\"768 Main Street, London\",\"latitude\":-37.851526,\"longitude\":-28.222913,\"budget\":21.85,\"notes\":\"Must-see attraction in London\"}" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ POST /api/travel-plans/b7368c41-dc23-4923-96fb-cd6410b953cb/locations failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Vienna\",\"address\":\"833 Main Street, Vienna\",\"latitude\":-23.017403,\"longitude\":58.068181,\"budget\":402.87,\"notes\":\"Must-see attraction in Vienna\"}" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ GET /api/travel-plans/b7368c41-dc23-4923-96fb-cd6410b953cb failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ GET /api/travel-plans/b3f8bccc-73ec-4be2-97d8-aaac7c657873 failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ GET /api/travel-plans/45695dbd-72e1-4d73-b8b1-2ffa2a5cfcf3 failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ POST /api/travel-plans/facdef25-41a7-44b8-879c-1afcb2c5f253/locations failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Request data: {\"name\":\"Statue of Liberty, Barcelona\",\"address\":\"640 Main Street, Barcelona\",\"latitude\":-6.935547,\"longitude\":-143.811252,\"budget\":491.36,\"notes\":\"Must-see attraction in Barcelona\"}" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ POST /api/travel-plans/facdef25-41a7-44b8-879c-1afcb2c5f253/locations failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Request data: {\"name\":\"Colosseum, Amsterdam\",\"address\":\"601 Main Street, Amsterdam\",\"latitude\":-39.797893,\"longitude\":44.402894,\"budget\":300.95,\"notes\":\"Must-see attraction in Amsterdam\"}" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:19Z" level=error msg="❌ GET /api/travel-plans/facdef25-41a7-44b8-879c-1afcb2c5f253 failed with status 0" source=console
-time="2026-12-16T16:55:19Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/82fef89f-09d1-4962-8957-e9d865413dfb/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Big Ben, Amsterdam\",\"address\":\"99 Main Street, Amsterdam\",\"latitude\":67.059499,\"longitude\":51.364345,\"budget\":188.87,\"notes\":\"Must-see attraction in Amsterdam\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ GET /api/travel-plans/82fef89f-09d1-4962-8957-e9d865413dfb failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/70000ab4-e80d-4ce0-84e2-57afee29a212/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Eiffel Tower, Tokyo\",\"address\":\"44 Main Street, Tokyo\",\"latitude\":25.809387,\"longitude\":58.450249,\"budget\":493.25,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/c3ecba42-7805-4162-a93d-6c9a977bcb1d/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Tokyo Tower, Berlin\",\"address\":\"897 Main Street, Berlin\",\"latitude\":-5.192145,\"longitude\":173.853437,\"budget\":35.89,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/cf4ee2fb-590c-4ad6-aaa9-e24f707e34dc/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Colosseum, New York\",\"address\":\"499 Main Street, New York\",\"latitude\":-17.012571,\"longitude\":-37.935144,\"budget\":241.03,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/cf4ee2fb-590c-4ad6-aaa9-e24f707e34dc/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, London\",\"address\":\"91 Main Street, London\",\"latitude\":80.829894,\"longitude\":135.517426,\"budget\":69.42,\"notes\":\"Must-see attraction in London\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ GET /api/travel-plans/cf4ee2fb-590c-4ad6-aaa9-e24f707e34dc failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/3aa451b3-1f88-4e57-84b7-b6ada3ba6b06/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Sagrada Familia, Rome\",\"address\":\"837 Main Street, Rome\",\"latitude\":56.700081,\"longitude\":147.235837,\"budget\":245.16,\"notes\":\"Must-see attraction in Rome\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ GET /api/travel-plans/3aa451b3-1f88-4e57-84b7-b6ada3ba6b06 failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/b71276d6-83d0-44eb-80a6-ad2d6457f9e4/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Sagrada Familia, Barcelona\",\"address\":\"513 Main Street, Barcelona\",\"latitude\":9.354116,\"longitude\":39.278014,\"budget\":34.53,\"notes\":\"Must-see attraction in Barcelona\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ POST /api/travel-plans/b71276d6-83d0-44eb-80a6-ad2d6457f9e4/locations failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, Barcelona\",\"address\":\"811 Main Street, Barcelona\",\"latitude\":-59.912972,\"longitude\":51.84943,\"budget\":327.45,\"notes\":\"Must-see attraction in Barcelona\"}" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:20Z" level=error msg="❌ GET /api/travel-plans/b71276d6-83d0-44eb-80a6-ad2d6457f9e4 failed with status 0" source=console
-time="2026-12-16T16:55:20Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:21Z" level=error msg="❌ POST /api/travel-plans/472e77ec-0778-4203-81e8-828d41f4c2c1/locations failed with status 0" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, Tokyo\",\"address\":\"70 Main Street, Tokyo\",\"latitude\":-51.015329,\"longitude\":-33.857915,\"budget\":136.68,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:21Z" level=error msg="❌ GET /api/travel-plans/472e77ec-0778-4203-81e8-828d41f4c2c1 failed with status 0" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:21Z" level=error msg="❌ GET /api/travel-plans/110dad05-1f73-43dd-8de0-f74cdb9697f6 failed with status 0" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:21Z" level=error msg="❌ POST /api/travel-plans/ec672b94-f846-4e27-8118-d9cb22f90d95/locations failed with status 0" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Request data: {\"name\":\"Sagrada Familia, Tokyo\",\"address\":\"686 Main Street, Tokyo\",\"latitude\":-71.175384,\"longitude\":44.907054,\"budget\":194.44,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:21Z" level=error msg="❌ GET /api/travel-plans/ec672b94-f846-4e27-8118-d9cb22f90d95 failed with status 0" source=console
-time="2026-12-16T16:55:21Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:22Z" level=error msg="❌ POST /api/travel-plans/1b0d27e9-d932-4652-8ae9-3ce5a70e8220/locations failed with status 0" source=console
-time="2026-12-16T16:55:22Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Tokyo\",\"address\":\"770 Main Street, Tokyo\",\"latitude\":-65.841338,\"longitude\":120.608451,\"budget\":276.41,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:22Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:23Z" level=error msg="❌ POST /api/travel-plans/f71e35b9-2b5b-44d1-9878-1f576cf755b0/locations failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Berlin\",\"address\":\"725 Main Street, Berlin\",\"latitude\":-69.541996,\"longitude\":-161.382555,\"budget\":342.71,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:23Z" level=error msg="❌ POST /api/travel-plans/f71e35b9-2b5b-44d1-9878-1f576cf755b0/locations failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Request data: {\"name\":\"Tokyo Tower, London\",\"address\":\"889 Main Street, London\",\"latitude\":-26.769246,\"longitude\":177.748087,\"budget\":303.75,\"notes\":\"Must-see attraction in London\"}" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:23Z" level=error msg="❌ GET /api/travel-plans/f71e35b9-2b5b-44d1-9878-1f576cf755b0 failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:23Z" level=error msg="❌ POST /api/travel-plans/2d6f5647-bdb5-4513-a0e7-dcb857ad1005/locations failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Request data: {\"name\":\"Statue of Liberty, Prague\",\"address\":\"464 Main Street, Prague\",\"latitude\":82.650888,\"longitude\":-58.697091,\"budget\":431.32,\"notes\":\"Must-see attraction in Prague\"}" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:23Z" level=error msg="❌ POST /api/travel-plans/2d6f5647-bdb5-4513-a0e7-dcb857ad1005/locations failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Request data: {\"name\":\"Statue of Liberty, New York\",\"address\":\"666 Main Street, New York\",\"latitude\":-4.224687,\"longitude\":93.380242,\"budget\":331.76,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:23Z" level=error msg="❌ GET /api/travel-plans/2d6f5647-bdb5-4513-a0e7-dcb857ad1005 failed with status 0" source=console
-time="2026-12-16T16:55:23Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:24Z" level=error msg="❌ GET /api/travel-plans/71095669-1c42-4296-91c4-1ec817dd42eb failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ GET /api/travel-plans/e52bcb28-8eec-4b98-b6d4-41264905706b failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ POST /api/travel-plans/994525dd-52d3-46a4-819c-dac5d236e12b/locations failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, New York\",\"address\":\"523 Main Street, New York\",\"latitude\":41.188383,\"longitude\":-76.730294,\"budget\":189.8,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ GET /api/travel-plans/994525dd-52d3-46a4-819c-dac5d236e12b failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ POST /api/travel-plans/302dadac-1d79-411f-b0ef-aab57b09823b/locations failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Request data: {\"name\":\"Colosseum, Prague\",\"address\":\"320 Main Street, Prague\",\"latitude\":-59.523143,\"longitude\":18.662493,\"budget\":423.4,\"notes\":\"Must-see attraction in Prague\"}" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ POST /api/travel-plans/302dadac-1d79-411f-b0ef-aab57b09823b/locations failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Amsterdam\",\"address\":\"320 Main Street, Amsterdam\",\"latitude\":-1.528955,\"longitude\":158.951066,\"budget\":156.54,\"notes\":\"Must-see attraction in Amsterdam\"}" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ POST /api/travel-plans/302dadac-1d79-411f-b0ef-aab57b09823b/locations failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Berlin\",\"address\":\"738 Main Street, Berlin\",\"latitude\":-77.302801,\"longitude\":20.799498,\"budget\":177.1,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:24Z" level=error msg="❌ GET /api/travel-plans/302dadac-1d79-411f-b0ef-aab57b09823b failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:24Z" level=error msg="❌ GET /api/travel-plans/724fea3d-14fe-4e1e-950a-6b8197a46959 failed with status 0" source=console
-time="2026-12-16T16:55:24Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:25Z" level=error msg="❌ POST /api/travel-plans/3581db84-375a-422b-bb58-32b0944e4240/locations failed with status 0" source=console
-time="2026-12-16T16:55:25Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, Prague\",\"address\":\"855 Main Street, Prague\",\"latitude\":-4.338403,\"longitude\":-161.790618,\"budget\":397.76,\"notes\":\"Must-see attraction in Prague\"}" source=console
-time="2026-12-16T16:55:25Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:25Z" level=error msg="❌ POST /api/travel-plans/3581db84-375a-422b-bb58-32b0944e4240/locations failed with status 0" source=console
-time="2026-12-16T16:55:25Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, Berlin\",\"address\":\"280 Main Street, Berlin\",\"latitude\":4.893582,\"longitude\":-14.80872,\"budget\":343.52,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:25Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:25Z" level=error msg="❌ POST /api/travel-plans/c9f6a892-503d-4355-af4e-f7dfa87f1559/locations failed with status 0" source=console
-
-time="2026-12-16T16:55:26Z" level=error msg="❌ POST /api/travel-plans/e6ca2b6f-6e29-4b9f-b565-e638b0bcb249/locations failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, New York\",\"address\":\"697 Main Street, New York\",\"latitude\":65.125394,\"longitude\":157.385596,\"budget\":151.02,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ GET /api/travel-plans/e6ca2b6f-6e29-4b9f-b565-e638b0bcb249 failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ POST /api/travel-plans/61b83ae6-2887-4c2a-b1c5-83067e7a4c93/locations failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Request data: {\"name\":\"Anne Frank House, New York\",\"address\":\"466 Main Street, New York\",\"latitude\":1.292225,\"longitude\":-44.354006,\"budget\":332.22,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ GET /api/travel-plans/61b83ae6-2887-4c2a-b1c5-83067e7a4c93 failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:26Z" level=error msg="❌ POST /api/travel-plans/47f07310-3971-4792-913f-008c716b0105/locations failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Rome\",\"address\":\"349 Main Street, Rome\",\"latitude\":14.882159,\"longitude\":50.219414,\"budget\":13.79,\"notes\":\"Must-see attraction in Rome\"}" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ POST /api/travel-plans/47f07310-3971-4792-913f-008c716b0105/locations failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Request data: {\"name\":\"Tokyo Tower, Berlin\",\"address\":\"645 Main Street, Berlin\",\"latitude\":-65.251941,\"longitude\":77.409321,\"budget\":44.46,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ POST /api/travel-plans/47f07310-3971-4792-913f-008c716b0105/locations failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, London\",\"address\":\"542 Main Street, London\",\"latitude\":27.254137,\"longitude\":-120.382922,\"budget\":255.27,\"notes\":\"Must-see attraction in London\"}" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:26Z" level=error msg="❌ GET /api/travel-plans/47f07310-3971-4792-913f-008c716b0105 failed with status 0" source=console
-time="2026-12-16T16:55:26Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:27Z" level=error msg="❌ POST /api/travel-plans/5713183f-5cb0-4b7e-9635-e266e118db10/locations failed with status 0" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Berlin\",\"address\":\"332 Main Street, Berlin\",\"latitude\":83.927617,\"longitude\":-107.057349,\"budget\":255.61,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:27Z" level=error msg="❌ GET /api/travel-plans/5713183f-5cb0-4b7e-9635-e266e118db10 failed with status 0" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:27Z" level=error msg="❌ POST /api/travel-plans/6e7cbb23-e436-4841-9fd2-91e6314a4e98/locations failed with status 0" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Request data: {\"name\":\"Statue of Liberty, Amsterdam\",\"address\":\"692 Main Street, Amsterdam\",\"latitude\":12.236508,\"longitude\":72.051034,\"budget\":313.18,\"notes\":\"Must-see attraction in Amsterdam\"}" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:27Z" level=error msg="❌ GET /api/travel-plans/6e7cbb23-e436-4841-9fd2-91e6314a4e98 failed with status 0" source=console
-time="2026-12-16T16:55:27Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:28Z" level=error msg="❌ GET /api/travel-plans/943d43f5-49d5-444f-aadb-93c351819d25 failed with status 0" source=console
-time="2026-12-16T16:55:28Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:28Z" level=error msg="❌ GET /api/travel-plans/f26a8021-1469-4a43-95ff-d1fa4ce1a857 failed with status 0" source=console
-time="2026-12-16T16:55:28Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:29Z" level=error msg="❌ POST /api/travel-plans/baf139ae-fea0-4a59-a78d-23b11530c2c9/locations failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Request data: {\"name\":\"Brandenburg Gate, Paris\",\"address\":\"403 Main Street, Paris\",\"latitude\":-89.575287,\"longitude\":-5.679618,\"budget\":253.95,\"notes\":\"Must-see attraction in Paris\"}" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ GET /api/travel-plans/baf139ae-fea0-4a59-a78d-23b11530c2c9 failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ POST /api/travel-plans/5271a49b-92fc-4463-a382-1077a7228822/locations failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Request data: {\"name\":\"Anne Frank House, Tokyo\",\"address\":\"651 Main Street, Tokyo\",\"latitude\":71.932896,\"longitude\":-4.142281,\"budget\":29.23,\"notes\":\"Must-see attraction in Tokyo\"}" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ GET /api/travel-plans/5271a49b-92fc-4463-a382-1077a7228822 failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ POST /api/travel-plans/0d6bb067-af75-4a15-9c75-0da280ab4e33/locations failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Request data: {\"name\":\"Sagrada Familia, Barcelona\",\"address\":\"110 Main Street, Barcelona\",\"latitude\":-53.962584,\"longitude\":-93.619998,\"budget\":327.75,\"notes\":\"Must-see attraction in Barcelona\"}" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ GET /api/travel-plans/0d6bb067-af75-4a15-9c75-0da280ab4e33 failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ POST /api/travel-plans/6b5944a8-38af-4557-b469-c202265debd6/locations failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Request data: {\"name\":\"Anne Frank House, New York\",\"address\":\"88 Main Street, New York\",\"latitude\":-53.020853,\"longitude\":-15.378069,\"budget\":477.4,\"notes\":\"Must-see attraction in New York\"}" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:29Z" level=error msg="❌ GET /api/travel-plans/6b5944a8-38af-4557-b469-c202265debd6 failed with status 0" source=console
-time="2026-12-16T16:55:29Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:30Z" level=error msg="❌ GET /api/travel-plans/f223c203-d91a-4df6-add1-8a8b7a814f6c failed with status 0" source=console
-time="2026-12-16T16:55:30Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:30Z" level=error msg="❌ POST /api/travel-plans/b8b8bf92-5ef4-449d-a89c-966a23857900/locations failed with status 0" source=console
-time="2026-12-16T16:55:30Z" level=error msg="   Request data: {\"name\":\"Anne Frank House, Vienna\",\"address\":\"770 Main Street, Vienna\",\"latitude\":-3.392113,\"longitude\":-137.763411,\"budget\":27.5,\"notes\":\"Must-see attraction in Vienna\"}" source=console
-time="2026-12-16T16:55:30Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:30Z" level=error msg="❌ GET /api/travel-plans/b8b8bf92-5ef4-449d-a89c-966a23857900 failed with status 0" source=console
-time="2026-12-16T16:55:30Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:35Z" level=error msg="❌ GET /api/travel-plans/9c56099d-4f27-425f-ab6f-4d89082e115c failed with status 0" source=console
-time="2026-12-16T16:55:35Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:38Z" level=error msg="❌ POST /api/travel-plans/2449e2d5-8efb-40fd-8bf7-963c661682a5/locations failed with status 0" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Request data: {\"name\":\"Golden Gate Bridge, Barcelona\",\"address\":\"162 Main Street, Barcelona\",\"latitude\":43.330628,\"longitude\":-43.915645,\"budget\":218.48,\"notes\":\"Must-see attraction in Barcelona\"}" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:38Z" level=error msg="❌ GET /api/travel-plans/2449e2d5-8efb-40fd-8bf7-963c661682a5 failed with status 0" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:38Z" level=error msg="❌ POST /api/travel-plans/f8777dfc-ae26-488d-9f2f-e45878cbb228/locations failed with status 0" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Request data: {\"name\":\"Sydney Opera House, Berlin\",\"address\":\"298 Main Street, Berlin\",\"latitude\":-84.78869,\"longitude\":96.225611,\"budget\":28.95,\"notes\":\"Must-see attraction in Berlin\"}" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:38Z" level=error msg="❌ GET /api/travel-plans/f8777dfc-ae26-488d-9f2f-e45878cbb228 failed with status 0" source=console
-time="2026-12-16T16:55:38Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:39Z" level=error msg="❌ GET /api/travel-plans/c67f731a-645a-47b9-bec9-e26572362b83 failed with status 0" source=console
-time="2026-12-16T16:55:39Z" level=error msg="   Response body: null" source=console
-time="2026-12-16T16:55:39Z" level=error msg="❌ GET /api/travel-plans/2b4ec053-27b3-4b61-8db1-f39051217234 failed with status 0" source=console
-time="2026-12-16T16:55:39Z" level=error msg="   Response body: null" source=console
-
-time="2026-12-16T16:55:40Z" level=error msg="❌ GET /api/travel-plans/f7f5e2c1-7aa6-4f03-a9b6-1ec75ea82c55 failed with status 0" source=console
-time="2026-12-16T16:55:40Z" level=error msg="   Response body: null" source=console
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
-default ↓ [ 100% ] 0031/3000 VUs  18m30s
-
   █ THRESHOLDS 
 
     checks
-    ✓ 'rate>0.85' rate=100.00%
+    ✗ 'rate>0.85' rate=47.24%
 
     http_req_duration
-    ✗ 'p(95)<2000' p(95)=12.31s
+    ✗ 'p(95)<2000' p(95)=2.96s
 
     http_req_failed
-    ✓ 'rate<0.05' rate=0.00%
+    ✗ 'rate<0.05' rate=55.37%
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 711325  633.551462/s
-    checks_succeeded...: 100.00% 711325 out of 711325
-    checks_failed......: 0.00%   0 out of 711325
+    checks_total.......: 1481381 1319.851641/s
+    checks_succeeded...: 47.24%  699867 out of 1481381
+    checks_failed......: 52.75%  781514 out of 1481381
 
-    ✓ list status 200
-    ✓ status is one of [201]
-    ✓ plan created successfully
-    ✓ plan has valid UUID
-    ✓ plan has version 1
-    ✓ foreign plan 200/404
+    ✗ list status 200
+      ↳  14% — ✓ 25835 / ✗ 156486
+    ✗ status is one of [201]
+      ↳  36% — ✓ 91117 / ✗ 156257
+    ✗ plan created successfully
+      ↳  14% — ✓ 26064 / ✗ 156257
+    ✗ plan has valid UUID
+      ↳  14% — ✓ 26064 / ✗ 156257
+    ✗ plan has version 1
+      ↳  14% — ✓ 26064 / ✗ 156257
     ✓ location created successfully
     ✓ location has visit_order
     ✓ location linked to plan
+    ✓ foreign plan 200/404
     ✓ status is one of [200]
     ✓ plan retrieved successfully
     ✓ plan has locations array
@@ -350,26 +56,24 @@ default ↓ [ 100% ] 0031/3000 VUs  18m30s
     ✓ plan deleted successfully
 
     CUSTOM
-    api_errors.....................: 0.00%   0 out of 189775
-    session_duration...............: avg=40.48s min=8.91s  med=21.59s   max=3m5s   p(90)=1m42s p(95)=2m8s  
-    sessions_completed.............: 100.00% 25748 out of 25748
+    api_errors.....................: 45.46% 156257 out of 343664
+    session_duration...............: avg=23.52s   min=8.43s med=18.53s   max=1m2s   p(90)=43.72s p(95)=48.19s
+    sessions_completed.............: 14.29% 26064 out of 182321
 
     HTTP
-    http_req_duration..............: avg=3.02s  min=859µs  med=773.54ms max=36.13s p(90)=9.68s p(95)=12.31s
-      { expected_response:true }...: avg=3.02s  min=859µs  med=773.54ms max=36.13s p(90)=9.68s p(95)=12.31s
-    http_req_failed................: 0.00%   0 out of 256510
-    http_reqs......................: 256510  228.464184/s
+    http_req_duration..............: avg=470.86ms min=0s    med=11.87ms  max=10.92s p(90)=1.97s  p(95)=2.96s 
+      { expected_response:true }...: avg=1.03s    min=663µs med=290.96ms max=10.92s p(90)=3.1s   p(95)=3.87s 
+    http_req_failed................: 55.37% 312743 out of 564777
+    http_reqs......................: 564777 503.193878/s
 
     EXECUTION
-    iteration_duration.............: avg=41.77s min=10.35s med=23.04s   max=3m7s   p(90)=1m43s p(95)=2m9s  
-    iterations.....................: 25658   22.852653/s
-    vus............................: 1       min=1              max=3000
-    vus_max........................: 3000    min=3000           max=3000
+    iteration_duration.............: avg=6.17s    min=2.01s med=3.11s    max=1m4s   p(90)=15.76s p(95)=26.93s
+    iterations.....................: 182321 162.44077/s
+    vus............................: 1      min=1                max=3000
+    vus_max........................: 3000   min=3000             max=3000
 
     NETWORK
-    data_received..................: 42 GB   37 MB/s
-    data_sent......................: 62 MB   55 kB/s
+    data_received..................: 39 GB  35 MB/s
+    data_sent......................: 126 MB 112 kB/s
 
-default ✓ [ 100% ] 0000/3000 VUs  18m30s
-time="2026-12-16T16:59:17Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
-exit=99
+time="2026-12-16T21:00:44+01:00" level=error msg="thresholds on metrics 'checks, http_req_duration, http_req_failed' have been crossed"

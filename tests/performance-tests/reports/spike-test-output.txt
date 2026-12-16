@@ -8,58 +8,35 @@
      execution: local
         script: tests/spike-test.js
  web dashboard: http://127.0.0.1:5665
-        output: csv (/tmp/k6raw/spike-test.csv.gz)
+        output: csv (reports/raw/spike-test.csv.gz)
 
      scenarios: (100.00%) 1 scenario, 2000 max VUs, 6m15s max duration (incl. graceful stop):
               * default: Up to 2000 looping VUs for 5m45s over 7 stages (gracefulRampDown: 30s, gracefulStop: 30s)
 
-time="2026-12-16T17:01:56Z" level=warning msg="The test has generated metrics with 100249 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T17:02:28Z" level=warning msg="The test has generated metrics with 200068 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
-default ↓ [ 100% ] 0053/2000 VUs  5m45s
-
   █ THRESHOLDS 
 
     http_req_duration
-    ✗ 'p(95)<2000' p(95)=4.23s
+    ✓ 'p(95)<2000' p(95)=36.29ms
 
     http_req_failed
-    ✓ 'rate<0.01' rate=0.00%
+    ✗ 'rate<0.01' rate=44.74%
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 209143  584.934944/s
-    checks_succeeded...: 100.00% 209143 out of 209143
-    checks_failed......: 0.00%   0 out of 209143
+    checks_total.......: 315253 884.862844/s
+    checks_succeeded...: 58.04% 182995 out of 315253
+    checks_failed......: 41.95% 132258 out of 315253
 
-    ✓ list status 200
-    ✓ status is one of [201]
-    ✓ plan created successfully
-    ✓ plan has valid UUID
-    ✓ plan has version 1
+    ✗ list status 200
+      ↳  19% — ✓ 6570 / ✗ 26662
+    ✗ status is one of [201]
+      ↳  47% — ✓ 23924 / ✗ 26399
+    ✗ plan created successfully
+      ↳  20% — ✓ 6833 / ✗ 26399
+    ✗ plan has valid UUID
+      ↳  20% — ✓ 6833 / ✗ 26399
+    ✗ plan has version 1
+      ↳  20% — ✓ 6833 / ✗ 26399
     ✓ location created successfully
     ✓ location has visit_order
     ✓ location linked to plan
@@ -76,26 +53,24 @@ default ↓ [ 100% ] 0053/2000 VUs  5m45s
     ✓ plan deleted successfully
 
     CUSTOM
-    api_errors.....................: 0.00%   0 out of 55979
-    session_duration...............: avg=23.64s min=9.82s    med=20.72s   max=1m1s  p(90)=40.04s p(95)=46.88s
-    sessions_completed.............: 100.00% 7784 out of 7784
+    api_errors.....................: 34.95% 26399 out of 75532
+    session_duration...............: avg=13.51s  min=8.99s med=13.53s max=18.08s   p(90)=15.38s  p(95)=15.86s 
+    sessions_completed.............: 20.56% 6833 out of 33232
 
     HTTP
-    http_req_duration..............: avg=1.04s  min=784.85µs med=362.53ms max=7.54s p(90)=2.92s  p(95)=4.23s 
-      { expected_response:true }...: avg=1.04s  min=784.85µs med=362.53ms max=7.54s p(90)=2.92s  p(95)=4.23s 
-    http_req_failed................: 0.00%   0 out of 75384
-    http_reqs......................: 75384   210.835342/s
+    http_req_duration..............: avg=6.98ms  min=0s    med=1.35ms max=562.34ms p(90)=19.05ms p(95)=36.29ms
+      { expected_response:true }...: avg=12.53ms min=585µs med=2.91ms max=562.34ms p(90)=33.38ms p(95)=55.14ms
+    http_req_failed................: 44.74% 53061 out of 118576
+    http_reqs......................: 118576 332.82315/s
 
     EXECUTION
-    iteration_duration.............: avg=25.14s min=11.25s   med=22.18s   max=1m3s  p(90)=41.56s p(95)=48.4s 
-    iterations.....................: 7784    21.770433/s
-    vus............................: 1       min=1            max=2000
-    vus_max........................: 2000    min=2000         max=2000
+    iteration_duration.............: avg=5.47s   min=2s    med=3.13s  max=19.67s   p(90)=15.07s  p(95)=16.06s 
+    iterations.....................: 33232  93.276708/s
+    vus............................: 1      min=1               max=2000
+    vus_max........................: 2000   min=2000            max=2000
 
     NETWORK
-    data_received..................: 4.5 GB  13 MB/s
-    data_sent......................: 18 MB   50 kB/s
+    data_received..................: 3.1 GB 8.7 MB/s
+    data_sent......................: 25 MB  70 kB/s
 
-default ✓ [ 100% ] 0000/2000 VUs  5m45s
-time="2026-12-16T17:05:29Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
-exit=99
+time="2026-12-16T22:57:34+01:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"

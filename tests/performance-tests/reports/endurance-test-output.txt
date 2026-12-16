@@ -8,70 +8,47 @@
      execution: local
         script: tests/endurance-test.js
  web dashboard: http://127.0.0.1:5665
-        output: csv (/tmp/k6raw/endurance-test.csv.gz)
+        output: csv (reports/raw/endurance-test.csv.gz)
 
      scenarios: (100.00%) 1 scenario, 400 max VUs, 34m30s max duration (incl. graceful stop):
               * default: Up to 400 looping VUs for 34m0s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
 
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ↓ [ 100% ] 032/400 VUs  34m0s
-
-default ✓ [ 100% ] 000/400 VUs  34m0s
-
   █ THRESHOLDS 
 
     checks
-    ✓ 'rate>0.95' rate=100.00%
+    ✓ 'rate>0.95' rate=99.94%
 
     http_req_duration
-    ✗ 'p(99)<2000' p(99)=3.87s
+    ✗ 'p(99)<2000' p(99)=3.39s
 
       {type:read}
-      ✗ 'p(95)<500' p(95)=2.99s
+      ✗ 'p(95)<500' p(95)=2.68s
 
       {type:write}
-      ✗ 'p(95)<1000' p(95)=2.44s
+      ✗ 'p(95)<1000' p(95)=1.98s
 
     http_req_failed
-    ✓ 'rate<0.01' rate=0.00%
+    ✓ 'rate<0.01' rate=0.06%
 
     sessions_completed
-    ✓ 'rate>0.99' rate=100.00%
+    ✓ 'rate>0.99' rate=99.70%
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1020413 496.847491/s
-    checks_succeeded...: 100.00% 1020413 out of 1020413
-    checks_failed......: 0.00%   0 out of 1020413
+    checks_total.......: 1059143 515.673389/s
+    checks_succeeded...: 99.94%  1058531 out of 1059143
+    checks_failed......: 0.05%   612 out of 1059143
 
-    ✓ list status 200
-    ✓ status is one of [201]
-    ✓ plan created successfully
-    ✓ plan has valid UUID
-    ✓ plan has version 1
+    ✗ list status 200
+      ↳  99% — ✓ 39327 / ✗ 152
+    ✗ status is one of [201]
+      ↳  99% — ✓ 137818 / ✗ 115
+    ✗ plan created successfully
+      ↳  99% — ✓ 39364 / ✗ 115
+    ✗ plan has valid UUID
+      ↳  99% — ✓ 39364 / ✗ 115
+    ✗ plan has version 1
+      ↳  99% — ✓ 39364 / ✗ 115
     ✓ location created successfully
     ✓ location has visit_order
     ✓ location linked to plan
@@ -88,28 +65,26 @@ default ✓ [ 100% ] 000/400 VUs  34m0s
     ✓ plan deleted successfully
 
     CUSTOM
-    api_errors.....................: 0.00%   0 out of 273112
-    session_duration...............: avg=18.85s   min=9.19s    med=15.21s  max=51.98s p(90)=33.34s p(95)=38.03s
-    sessions_completed.............: 100.00% 37922 out of 37922
+    api_errors.....................: 0.04%  115 out of 283383
+    session_duration...............: avg=18.1s    min=9.18s med=15.25s  max=45.94s p(90)=29.23s p(95)=33.8s 
+    sessions_completed.............: 99.70% 39364 out of 39479
 
     HTTP
-    http_req_duration..............: avg=550.67ms min=733.39µs med=64.99ms max=9.89s  p(90)=1.97s  p(95)=2.62s 
-      { expected_response:true }...: avg=550.67ms min=733.39µs med=64.99ms max=9.89s  p(90)=1.97s  p(95)=2.62s 
-      { type:read }................: avg=646.27ms min=733.39µs med=96.78ms max=9.89s  p(90)=2.24s  p(95)=2.99s 
-      { type:write }...............: avg=496.7ms  min=815.88µs med=50.25ms max=5.92s  p(90)=1.83s  p(95)=2.44s 
-    http_req_failed................: 0.00%   0 out of 367945
-    http_reqs......................: 367945  179.15545/s
+    http_req_duration..............: avg=473.09ms min=0s    med=66.18ms max=7.07s  p(90)=1.68s  p(95)=2.22s 
+      { expected_response:true }...: avg=473.42ms min=693µs med=66.4ms  max=7.07s  p(90)=1.68s  p(95)=2.22s 
+      { type:read }................: avg=583.1ms  min=0s    med=94.45ms max=7.07s  p(90)=2s     p(95)=2.68s 
+      { type:write }...............: avg=410.98ms min=0s    med=51.57ms max=5.2s   p(90)=1.51s  p(95)=1.98s 
+    http_req_failed................: 0.06%  267 out of 381802
+    http_reqs......................: 381802 185.890981/s
 
     EXECUTION
-    iteration_duration.............: avg=20.35s   min=10.84s   med=16.73s  max=52.99s p(90)=34.84s p(95)=39.56s
-    iterations.....................: 37921   18.464047/s
-    vus............................: 1       min=1              max=400
-    vus_max........................: 400     min=400            max=400
+    iteration_duration.............: avg=19.55s   min=2.23s med=16.77s  max=47.71s p(90)=30.71s p(95)=35.28s
+    iterations.....................: 39479  19.221455/s
+    vus............................: 1      min=1              max=400
+    vus_max........................: 400    min=400            max=400
 
     NETWORK
-    data_received..................: 78 GB   38 MB/s
-    data_sent......................: 89 MB   43 kB/s
+    data_received..................: 85 GB  41 MB/s
+    data_sent......................: 92 MB  45 kB/s
 
-default ✓ [ 100% ] 000/400 VUs  34m0s
-time="2026-12-16T17:39:58Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{type:read}, http_req_duration{type:write}' have been crossed"
-exit=99
+time="2026-12-16T23:38:57+01:00" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{type:read}, http_req_duration{type:write}' have been crossed"

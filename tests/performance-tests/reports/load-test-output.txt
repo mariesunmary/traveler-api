@@ -8,82 +8,51 @@
      execution: local
         script: tests/load-test.js
  web dashboard: http://127.0.0.1:5665
-        output: csv (/tmp/k6raw/load-test.csv.gz)
+        output: csv (reports/raw/load-test.csv.gz)
 
      scenarios: (100.00%) 1 scenario, 700 max VUs, 13m30s max duration (incl. graceful stop):
               * default: Up to 700 looping VUs for 13m0s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
 
-time="2026-12-16T16:29:11Z" level=warning msg="The test has generated metrics with 100096 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:30:03Z" level=warning msg="The test has generated metrics with 200041 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:31:44Z" level=warning msg="The test has generated metrics with 400039 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-time="2026-12-16T16:36:05Z" level=warning msg="The test has generated metrics with 800017 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ↓ [ 100% ] 047/700 VUs  13m0s
-
-default ✓ [ 100% ] 000/700 VUs  13m0s
-
   █ THRESHOLDS 
 
     checks
-    ✓ 'rate>0.95' rate=100.00%
+    ✓ 'rate>0.95' rate=99.61%
 
     http_req_duration
-    ✗ 'p(99)<2000' p(99)=4.22s
+    ✗ 'p(99)<2000' p(99)=2.51s
 
       {type:read}
-      ✗ 'p(95)<500' p(95)=3.25s
+      ✗ 'p(95)<500' p(95)=1.8s
 
       {type:write}
-      ✗ 'p(95)<1000' p(95)=2.97s
+      ✗ 'p(95)<1000' p(95)=1.56s
 
     http_req_failed
-    ✓ 'rate<0.01' rate=0.00%
+    ✓ 'rate<0.01' rate=0.47%
 
     sessions_completed
-    ✓ 'rate>0.99' rate=100.00%
+    ✗ 'rate>0.99' rate=98.07%
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 562125  708.194561/s
-    checks_succeeded...: 100.00% 562125 out of 562125
-    checks_failed......: 0.00%   0 out of 562125
+    checks_total.......: 669006 841.788499/s
+    checks_succeeded...: 99.61% 666403 out of 669006
+    checks_failed......: 0.38%  2603 out of 669006
 
-    ✓ list status 200
-    ✓ status is one of [201]
-    ✓ plan created successfully
-    ✓ plan has valid UUID
-    ✓ plan has version 1
+    ✗ list status 200
+      ↳  97% — ✓ 24618 / ✗ 655
+    ✗ status is one of [201]
+      ↳  99% — ✓ 86743 / ✗ 487
+    ✗ plan created successfully
+      ↳  98% — ✓ 24786 / ✗ 487
+    ✗ plan has valid UUID
+      ↳  98% — ✓ 24786 / ✗ 487
+    ✗ plan has version 1
+      ↳  98% — ✓ 24786 / ✗ 487
+    ✓ foreign plan 200/404
     ✓ location created successfully
     ✓ location has visit_order
     ✓ location linked to plan
-    ✓ foreign plan 200/404
     ✓ status is one of [200]
     ✓ plan retrieved successfully
     ✓ plan has locations array
@@ -96,28 +65,26 @@ default ✓ [ 100% ] 000/700 VUs  13m0s
     ✓ plan deleted successfully
 
     CUSTOM
-    api_errors.....................: 0.00%   0 out of 150392
-    session_duration...............: avg=19.91s   min=9.31s    med=15.49s   max=59.11s p(90)=35.53s p(95)=42.35s
-    sessions_completed.............: 100.00% 20902 out of 20902
+    api_errors.....................: 0.27%  487 out of 179000
+    session_duration...............: avg=16.46s   min=8.84s med=14.69s  max=38.37s p(90)=24.57s p(95)=27.82s
+    sessions_completed.............: 98.07% 24786 out of 25273
 
     HTTP
-    http_req_duration..............: avg=660.96ms min=832.57µs med=76.64ms  max=7.72s  p(90)=2.26s  p(95)=3.06s 
-      { expected_response:true }...: avg=660.96ms min=832.57µs med=76.64ms  max=7.72s  p(90)=2.26s  p(95)=3.06s 
-      { type:read }................: avg=722.98ms min=832.57µs med=101.34ms max=7.72s  p(90)=2.47s  p(95)=3.25s 
-      { type:write }...............: avg=625.87ms min=868.42µs med=61.88ms  max=5.64s  p(90)=2.14s  p(95)=2.97s 
-    http_req_failed................: 0.00%   0 out of 202762
-    http_reqs......................: 202762  255.450203/s
+    http_req_duration..............: avg=305.19ms min=0s    med=31.24ms max=4.85s  p(90)=1.14s  p(95)=1.65s 
+      { expected_response:true }...: avg=306.64ms min=528µs med=31.83ms max=4.85s  p(90)=1.14s  p(95)=1.65s 
+      { type:read }................: avg=347.65ms min=0s    med=45.7ms  max=4.85s  p(90)=1.27s  p(95)=1.8s  
+      { type:write }...............: avg=281.24ms min=0s    med=22.7ms  max=4.11s  p(90)=1.07s  p(95)=1.56s 
+    http_req_failed................: 0.47%  1142 out of 241188
+    http_reqs......................: 241188 303.479019/s
 
     EXECUTION
-    iteration_duration.............: avg=21.41s   min=10.57s   med=17.01s   max=1m0s   p(90)=37.04s p(95)=43.83s
-    iterations.....................: 20900   26.330916/s
-    vus............................: 1       min=1              max=700
-    vus_max........................: 700     min=700            max=700
+    iteration_duration.............: avg=17.67s   min=2.01s med=16.14s  max=39.77s p(90)=25.96s p(95)=29.26s
+    iterations.....................: 25273  31.800194/s
+    vus............................: 1      min=1              max=700
+    vus_max........................: 700    min=700            max=700
 
     NETWORK
-    data_received..................: 25 GB   32 MB/s
-    data_sent......................: 48 MB   61 kB/s
+    data_received..................: 34 GB  43 MB/s
+    data_sent......................: 57 MB  72 kB/s
 
-default ✓ [ 100% ] 000/700 VUs  13m0s
-time="2026-12-16T16:40:19Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{type:read}, http_req_duration{type:write}' have been crossed"
-exit=99
+time="2026-12-16T19:40:47+01:00" level=error msg="thresholds on metrics 'http_req_duration, http_req_duration{type:read}, http_req_duration{type:write}, sessions_completed' have been crossed"
