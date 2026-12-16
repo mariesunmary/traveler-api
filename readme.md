@@ -41,6 +41,23 @@ python tests/concurrency/concurrency_test.py                     # парале�
 (міграція `db/migrations/002_location_version.sql`). `PUT /api/locations/{id}` тепер
 вимагає поле `version`; застаріла версія повертає `409 Conflict` з `current_version`.
 
+## Тестування продуктивності (k6)
+
+Сценарії k6 лежать у `tests/performance-tests` (на основі шаблону
+[SumDU.DDS.25F.lab2](https://github.com/potapuff/SumDU.DDS.25F.lab2)).
+API і PostgreSQL для вимірювань запускаються локально, без Docker.
+
+```bash
+cd tests/performance-tests
+k6 run tests/smoke-test.js          # або ./run.sh smoke-test (HTML-звіт у reports/)
+```
+
+Адаптації шаблону під цей проєкт:
+- `PUT /api/locations/{id}` вимагає `version` (optimistic locking з лаб. 1),
+  тож `updateLocation()` і сценарії передають версію локації та обробляють 409;
+- суми округлюються до 2 знаків (`roundMoney`), бо API приймає `NUMERIC(10,2)`;
+- `randomIntBetween`/`randomItem` реалізовані локально замість jslib.k6.io.
+
 ---
 
 # Завдання (оригінальний опис)
