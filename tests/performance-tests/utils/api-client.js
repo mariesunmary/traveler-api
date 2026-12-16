@@ -25,11 +25,15 @@ function makeRequest(method, url, body = null, expectedStatuses = [200], operati
 
   const statuses = Array.isArray(expectedStatuses) ? expectedStatuses : [expectedStatuses];
 
+  const grouped = url.replace(/\/[0-9a-f-]{36}/g, '/:id');
   const params = {
     headers: DEFAULT_HEADERS,
     tags: {
       type: operationType,
-      endpoint: url.replace(/\/[0-9a-f-]{36}/g, '/:id'),
+      endpoint: grouped,
+      // name групує URL з різними UUID в один time series, інакше k6
+      // створює окремі серії для кожного id і його пам'ять росте весь тест
+      name: grouped,
     },
     responseCallback: http.expectedStatuses(...statuses),
   };
