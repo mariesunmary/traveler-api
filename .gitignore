@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 # секрети і змінні оточення (у репозиторії лише .env.example)
 .env
+# сирі метрики k6 (десятки МБ) у git не додаються
+tests/performance-tests/reports*/raw/
