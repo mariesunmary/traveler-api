@@ -3,8 +3,10 @@
 ## Швидкий старт
 
 ```bash
-# варіант 1: Docker
+# варіант 1: Docker (API + PostgreSQL)
+cp .env.example .env          # задати пароль БД та інші параметри
 docker compose up --build
+curl http://localhost:4567/health
 
 # варіант 2: локально (PostgreSQL вже запущено, база traveler створена)
 pip install -r requirements.txt
@@ -13,6 +15,23 @@ uvicorn app.main:app --host 127.0.0.1 --port 4567 --workers 4
 ```
 
 Схема БД створюється автоматично під час першого запуску (`db/schema.sql`).
+
+## Docker
+
+| Файл | Призначення |
+|---|---|
+| `Dockerfile` | багатоетапна збірка (builder з venv -> runtime), процес від користувача `app`, HEALTHCHECK на `/health` |
+| `docker-compose.yml` | сервіси `db` (PostgreSQL 16) і `api`, іменований том `pgdata`, healthcheck, обмеження CPU/пам'яті, окрема мережа |
+| `docker-compose.dev.yml` | режим розроблення: код монтується в контейнер, `uvicorn --reload` |
+| `.env.example` | усі змінні оточення з прикладами; скопіювати в `.env` (його немає в git) |
+| `.dockerignore` | що не потрапляє в образ (тести, документація, `.git`, `.env`) |
+
+```bash
+docker compose ps
+docker compose logs -f api
+docker stats
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build   # dev-режим
+```
 
 ## Тести
 
@@ -45,7 +64,7 @@ python tests/concurrency/concurrency_test.py                     # парале�
 
 Сценарії k6 лежать у `tests/performance-tests` (на основі шаблону
 [SumDU.DDS.25F.lab2](https://github.com/potapuff/SumDU.DDS.25F.lab2)).
-API і PostgreSQL для вимірювань запускаються локально, без Docker.
+Baseline (лаб. 2) знято з API і PostgreSQL, запущеними локально без Docker; ті самі сценарії запускаються і проти контейнерів (`docker compose up`).
 
 ```bash
 cd tests/performance-tests

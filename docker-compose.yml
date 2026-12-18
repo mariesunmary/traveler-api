@@ -1,22 +1,89 @@
+# TravelerAPI: API + PostgreSQL
+# Запуск: cp .env.example .env && docker compose up --build
+# Усі паролі та параметри беруться з .env (див. .env.example)
+name: traveler
+
 services:
+  # PostgreSQL - сховище планів подорожей і локацій
   db:
-    image: postgres:16
+    image: postgres:16-alpine
+    container_name: traveler_db
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: traveler
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-    ports: ["5432:5432"]
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USER:?set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
     volumes:
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      # іменований том: дані переживають перезапуск і видалення контейнера
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # лише для локальної діагностики; API звертається до БД всередині мережі compose
+      - "127.0.0.1:${DB_HOST_PORT:-5434}:5432"
+    networks:
+      - traveler_net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d traveler"]
-      interval: 2s
-      retries: 15
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "${DB_CPUS:-2.0}"
+          memory: ${DB_MEMORY:-1G}
+    shm_size: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+
+  # TravelerAPI - FastAPI-застосунок (uvicorn, кілька воркерів); схему БД створює сам при старті
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: traveler-api:latest
+    container_name: traveler_api
+    restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/traveler
-    ports: ["4567:4567"]
+      # адреса БД складається зі змінних .env; хост - ім'я сервісу db у мережі compose
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      DB_POOL_MIN: ${DB_POOL_MIN:-4}
+      DB_POOL_MAX: ${DB_POOL_MAX:-20}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-4}
+      PORT: 4567
+    ports:
+      - "${APP_PORT:-4567}:4567"
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - traveler_net
+    deploy:
+      resources:
+        limits:
+          cpus: "${API_CPUS:-4.0}"
+          memory: ${API_MEMORY:-1G}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    security_opt:
+      - no-new-privileges:true
+    # файлову систему контейнера змінювати не потрібно
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  pgdata:
+
+networks:
+  traveler_net:
+    driver: bridge

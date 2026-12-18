@@ -1,0 +1,20 @@
+# Налаштування для розроблення (поверх docker-compose.yml):
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+# Код монтується в контейнер, uvicorn перезапускається при змінах.
+services:
+  # API у режимі розроблення: один процес з автоперезавантаженням коду
+  api:
+    read_only: false
+    restart: "no"
+    volumes:
+      - ./app:/srv/app:ro
+      - ./db:/srv/db:ro
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "4567", "--reload"]
+
+  # PostgreSQL для розроблення: окремий том, щоб не змішувати дані з основним
+  db:
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+
+volumes:
+  pgdata_dev:

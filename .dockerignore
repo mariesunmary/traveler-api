@@ -1,0 +1,18 @@
+# Усе, що не потрібно для запуску API, не потрапляє в образ
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+.venv/
+**/__pycache__/
+**/*.pyc
+.idea/
+.vscode/
+.DS_Store
+# тести, документація і результати k6 в образі не потрібні
+tests/
+docs/
+*.md
+LICENSE
+docker-compose*.yml
